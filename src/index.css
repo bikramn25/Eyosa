@@ -1,0 +1,18 @@
+
+    @tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    @apply bg-white text-gray-800;
+    font-family: 'Roboto', sans-serif;
+}
+
+.nav-link {
+    @apply text-white py-2 px-3 hover:text-yellow-400 transition-colors duration-300;
+}
+
+.nav-link-active {
+    @apply text-yellow-400 border-b-2 border-yellow-400;
+}
+  

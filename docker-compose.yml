@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: eyosa_postgres
+    environment:
+      POSTGRES_DB: eyosa_db
+      POSTGRES_USER: eyosa_user
+      POSTGRES_PASSWORD: eyosa_password
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    networks:
+      - eyosa_network
+
+  adminer:
+    image: adminer:latest
+    container_name: eyosa_adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - eyosa_network
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  eyosa_network:
+    driver: bridge
